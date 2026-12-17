@@ -1,0 +1,1324 @@
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Cravings — Aesthetic Student Food App (1M / 3M / 6M Plans)</title>
+  <style>
+    :root {
+      --bg: #fff8f1;
+      --bg-grad: radial-gradient(circle at top right, #ffe8d6 0%, #fff8f1 45%, #fff5eb 100%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-soft: #ffedd5;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #ea580c;
+      --accent-2: #f97316;
+      --accent-dark: #c2410c;
+      --border: rgba(231, 229, 228, 0.9);
+      --shadow: 0 14px 35px rgba(28, 25, 23, 0.06);
+      --shadow-hover: 0 18px 40px rgba(234, 88, 12, 0.12);
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --dark: #181412;
+      --dark-card: #241f1c;
+      --dark-border: #3d3530;
+      --gold: #f59e0b;
+      --gold-soft: #fde68a;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 248, 241, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover { color: var(--accent-dark); }
+    .nav-tab.active {
+      background: var(--dark);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.18);
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
+    }
+
+    .screen {
+      display: none;
+      padding: 24px 0 44px;
+      animation: fadeUp 0.28s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 16px 0 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 237, 213, 0.9);
+      color: var(--accent-dark);
+      border: 1px solid rgba(234, 88, 12, 0.18);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4.8vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ea580c, #d97706);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 540px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.25);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #1c1917, #292524);
+      color: #fafaf9;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(28, 25, 23, 0.18);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 15px;
+      color: var(--gold-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-box span { font-size: 11px; color: #d6d3d1; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 16px;
+    }
+
+    .section-head h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.02em; }
+    .section-sub { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+    .food-visual {
+      height: 112px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+    .food-emoji { font-size: 46px; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-weight: 700; font-size: 16px; margin: 0; }
+    .price { font-weight: 800; color: var(--accent-dark); white-space: nowrap; font-size: 16px; }
+    .card-desc { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+
+    .add-btn {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(234, 88, 12, 0.35);
+      background: rgba(255, 237, 213, 0.45);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .add-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .search-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--surface-solid);
+    }
+
+    .rating-badge {
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Student Premium Screen */
+    .premium-box {
+      background: linear-gradient(160deg, #181412 0%, #241e1a 100%);
+      color: #fafaf9;
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 50px rgba(28, 25, 23, 0.22);
+    }
+
+    .premium-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .premium-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .premium-header h2 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); color: #fff; }
+    .premium-header p { margin: 0; font-size: 14px; color: #d6d3d1; }
+
+    .verify-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--dark-border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .verify-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .verify-status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .verify-status-pill.verified {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .verify-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .verify-card label { color: #e7e5e4; margin-bottom: 5px; }
+    .verify-card input,
+    .verify-card select {
+      background: #14110f;
+      color: #fff;
+      border-color: #4d433d;
+      font-size: 15px;
+    }
+
+    .verify-btn {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1c1917;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .verify-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .verify-feedback.visible { display: block; }
+    .verify-feedback.ok { background: rgba(16, 185, 129, 0.16); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .verify-feedback.err { background: rgba(239, 68, 68, 0.16); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.35); }
+
+    /* Duration Bar */
+    .duration-wrap { text-align: center; }
+    .duration-bar {
+      display: inline-flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--dark-border);
+      margin: 0 auto 24px;
+    }
+
+    .duration-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #d6d3d1;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .duration-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1c1917;
+    }
+
+    .plan-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .plan-card:hover { transform: translateY(-4px); }
+    .plan-card.popular {
+      border-color: var(--gold);
+      background: linear-gradient(165deg, #2b241d, #211c18);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5), 0 18px 36px rgba(245, 158, 11, 0.16);
+    }
+
+    .duration-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1c1917;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .plan-name { font-size: 20px; font-weight: 800; margin: 0 0 4px; color: #fff; }
+    .plan-tagline { font-size: 13px; color: #a8a29e; margin: 0 0 14px; }
+    .plan-price { font-size: 34px; font-weight: 800; color: #fff; margin: 0 0 4px; line-height: 1; }
+    .plan-price span { font-size: 13px; font-weight: 500; color: #a8a29e; }
+    .plan-subprice { font-size: 12px; color: var(--gold-soft); margin: 0 0 16px; min-height: 18px; }
+
+    .plan-perks {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: #e7e5e4;
+    }
+    .plan-perks li::before { content: "✓"; color: var(--gold); font-weight: 800; margin-right: 8px; }
+
+    .plan-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--dark-border);
+      background: #3d3530;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .plan-card.popular .plan-btn {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1c1917;
+      border: none;
+    }
+
+    /* Loyalty Banner */
+    .loyalty-banner {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 55%, #9a3412 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .points-big { font-size: 40px; font-weight: 800; line-height: 1; margin: 4px 0; }
+    .progress-wrap { width: 100%; background: rgba(255, 255, 255, 0.24); height: 10px; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #fef08a, #f59e0b); border-radius: 999px; }
+
+    .coupon-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border: 1px dashed var(--accent);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .checkout-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 20px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .cart-list { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; font-size: 14px; gap: 10px; }
+    .qty-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .qty-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-solid); font-weight: 700; font-size: 15px; cursor: pointer; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; color: var(--muted); }
+    .summary-total { display: flex; justify-content: space-between; padding-top: 12px; margin-top: 8px; border-top: 1px solid var(--border); font-weight: 800; font-size: 18px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 16px; background: #fff; color: var(--text); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .status { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--success-bg); color: var(--success-text); font-size: 13px; }
+    .status.visible { display: block; }
+    .empty-msg { color: var(--muted); font-size: 13px; padding: 12px 0; }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { border-top: 1px solid var(--border); padding: 20px 0 38px; text-align: center; font-size: 13px; color: var(--muted); }
+    .mobile-bottom-nav { display: none; }
+
+    @media (max-width: 900px) { .grid-3, .verify-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .hero, .checkout-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      body { padding-bottom: 76px; }
+      .nav-tabs { display: none; }
+      .grid-3, .verify-grid, .row { grid-template-columns: 1fr; }
+      .premium-box { padding: 24px 16px; }
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        z-index: 40;
+        padding: 7px 4px;
+      }
+      .mob-btn { background: transparent; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); padding: 4px 2px; cursor: pointer; font-family: inherit; }
+      .mob-btn.active { color: var(--accent-dark); }
+      .mob-icon { font-size: 17px; line-height: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" onclick="switchScreen('home'); return false;">
+        <span class="brand-icon">🔥</span>
+        <span>Campus Cravings</span>
+      </a>
+
+      <div class="nav-tabs" id="desktopTabs">
+        <button type="button" class="nav-tab active" data-screen="home">Home</button>
+        <button type="button" class="nav-tab" data-screen="discover">Restaurants</button>
+        <button type="button" class="nav-tab" data-screen="premium">Student Premium</button>
+        <button type="button" class="nav-tab" data-screen="rewards">Rewards</button>
+      </div>
+
+      <button type="button" class="cart-pill" onclick="switchScreen('cart')">
+        <span>🛒 Cart</span> (<span id="navCartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <div>
+          <span class="pill">✨ Live Campus Delivery · Late-Night Open</span>
+          <h1>Late-night cravings, <span class="gradient-text">delivered in minutes.</span></h1>
+          <p>
+            Verify your <strong>College ID</strong>, pick a <strong>1 Month</strong>, <strong>3 Month</strong>, or <strong>6 Month</strong> Student Premium plan,
+            discover campus kitchens, and stack <strong>Discounts &amp; Loyalty Points</strong>.
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" onclick="switchScreen('premium')">⭐ View 1M / 3M / 6M Plans</button>
+            <button type="button" class="btn-outline" onclick="switchScreen('discover')">Explore Restaurants</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:15px;">Your Campus Wallet</strong>
+            <span style="font-size:11px; color:#fde68a; background:rgba(245,158,11,0.16); padding:3px 10px; border-radius:999px;">Active</span>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><strong id="homePoints">240</strong><span>Loyalty Pts</span></div>
+            <div class="stat-box"><strong id="homeVerifiedBadge">Unverified</strong><span>College ID</span></div>
+            <div class="stat-box"><strong id="homeActivePlan">Free</strong><span>Current Plan</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Popular Campus Picks</h2>
+          <p class="section-sub">Freshly made bites ready for hostel, lab &amp; library drop-off.</p>
+        </div>
+        <div class="filter-bar" id="filterBar">
+          <button type="button" class="filter-btn active" data-cat="All">All</button>
+          <button type="button" class="filter-btn" data-cat="Drinks">Drinks</button>
+          <button type="button" class="filter-btn" data-cat="Snacks">Snacks</button>
+          <button type="button" class="filter-btn" data-cat="Meals">Meals</button>
+        </div>
+      </div>
+      <div class="grid-3" id="menuGrid"></div>
+    </section>
+
+    <!-- SCREEN 2: RESTAURANTS -->
+    <section id="screen-discover" class="screen">
+      <div class="section-head">
+        <div>
+          <h2>Restaurant Discovery</h2>
+          <p class="section-sub">Explore top-rated campus canteens, cafes, and midnight kitchens.</p>
+        </div>
+        <input type="search" id="restaurantSearch" class="search-input" placeholder="Search restaurant or cuisine..." />
+      </div>
+      <div class="grid-3" id="restaurantGrid"></div>
+    </section>
+
+    <!-- SCREEN 3: STUDENT PREMIUM (1 MONTH, 3 MONTH, 6 MONTH CARDS) -->
+    <section id="screen-premium" class="screen">
+      <div class="premium-box">
+        <div class="premium-header">
+          <span class="premium-badge">👑 Student Premium</span>
+          <h2>Choose 1 Month, 3 Month, or 6 Month Plan</h2>
+          <p>Verify your College ID below, then pick the exact duration that fits your semester—<strong>1 Month</strong>, <strong>3 Months</strong>, or <strong>6 Months</strong>.</p>
+        </div>
+
+        <form class="verify-card" id="collegeVerifyForm">
+          <div class="verify-top">
+            <div>
+              <strong style="font-size: 16px; color: #fff;">Step 1: College ID Verification</strong>
+              <p style="margin: 2px 0 0; font-size: 12px; color: #a8a29e;">
+                Enter a valid college ID (e.g. <code>STU2026-104</code>) and <code>.edu</code> / <code>.ac.in</code> or campus email.
+              </p>
+            </div>
+            <span class="verify-status-pill" id="verifyBadge">Not Verified</span>
+          </div>
+
+          <div class="verify-grid">
+            <div>
+              <label for="collegeName">College / Institute</label>
+              <select id="collegeName" required>
+                <option value="" disabled selected>Select college</option>
+                <option value="Kalvium Campus">Kalvium Campus</option>
+                <option value="State Engineering College">State Engineering College</option>
+                <option value="City University">City University</option>
+                <option value="Other Campus">Other Campus</option>
+              </select>
+            </div>
+            <div>
+              <label for="collegeIdInput">College ID / Roll Number</label>
+              <input id="collegeIdInput" type="text" placeholder="e.g., STU2026-104" required />
+            </div>
+            <div>
+              <label for="collegeEmailInput">College Email</label>
+              <input id="collegeEmailInput" type="email" placeholder="e.g., name@college.edu.in" required />
+            </div>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <button type="submit" class="verify-btn">Verify College ID (+50 Bonus Pts)</button>
+          </div>
+          <div class="verify-feedback" id="verifyFeedback" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="duration-wrap">
+          <div style="margin-bottom: 10px; font-size: 13px; color: #d6d3d1; font-weight: 600;">
+            Step 2: Filter or View All Durations
+          </div>
+          <div class="duration-bar" id="durationBar">
+            <button type="button" class="duration-btn active" data-tier="all">1M · 3M · 6M Overview</button>
+            <button type="button" class="duration-btn" data-tier="1">1 Month Only</button>
+            <button type="button" class="duration-btn" data-tier="3">3 Months Only</button>
+            <button type="button" class="duration-btn" data-tier="6">6 Months Only</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="plansGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: REWARDS -->
+    <section id="screen-rewards" class="screen">
+      <div class="loyalty-banner">
+        <div>
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.9;">Campus Cravings Loyalty Club</span>
+          <div class="points-big"><span id="loyaltyPoints">240</span> pts</div>
+          <p style="margin: 6px 0 0; font-size: 13px; opacity: 0.92;">Earn 10 pts per ₹100 spent (multiplied with Student Premium!).</p>
+          <div class="progress-wrap"><div class="progress-fill" id="loyaltyProgress" style="width: 48%;"></div></div>
+          <span style="font-size: 12px; opacity: 0.9;" id="loyaltyTierHint">260 more points to unlock ₹50 bonus reward.</span>
+        </div>
+        <div>
+          <button type="button" class="btn-primary" style="background: #1c1917;" onclick="redeemPoints()">Redeem 100 pts (₹25 Off)</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Available Student Discounts</h2>
+          <p class="section-sub">Tap apply to activate a coupon right in your cart.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <span class="tag" style="background:var(--surface-soft); margin-bottom:10px;">Flat ₹30 Off</span>
+            <h3 class="card-title">First Hostel Drop</h3>
+            <p class="card-desc">Get ₹30 off on orders above ₹120 across all campus spots.</p>
+            <p style="margin: 12px 0 0;"><span class="coupon-code">HOSTEL30</span></p>
+          </div>
+          <button type="button" class="add-btn" onclick="applyCoupon('HOSTEL30', 30)">Apply HOSTEL30</button>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag" style="background:var(--surface-soft); margin-bottom:10px;">15% Off</span>
+            <h3 class="card-title">Study Night Deal</h3>
+            <p class="card-desc">Save 15% on snacks &amp; cold coffee during late-night prep.</p>
+            <p style="margin: 12px 0 0;"><span class="coupon-code">STUDY15</span></p>
+          </div>
+          <button type="button" class="add-btn" onclick="applyCoupon('STUDY15', 0, 0.15)">Apply STUDY15</button>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag" style="background:var(--surface-soft); margin-bottom:10px;">Flat ₹50 Off</span>
+            <h3 class="card-title">Squad Combo Offer</h3>
+            <p class="card-desc">Flat ₹50 off on group orders of ₹250 or more.</p>
+            <p style="margin: 12px 0 0;"><span class="coupon-code">SQUAD50</span></p>
+          </div>
+          <button type="button" class="add-btn" onclick="applyCoupon('SQUAD50', 50)">Apply SQUAD50</button>
+        </article>
+      </div>
+      <div class="status" id="rewardStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- SCREEN 5: CART & CHECKOUT -->
+    <section id="screen-cart" class="screen">
+      <div class="checkout-grid">
+        <div class="panel">
+          <h2 style="margin: 0 0 4px;">Your Craving Cart</h2>
+          <p class="section-sub">Live prices, discounts, and loyalty redemption.</p>
+          <ul class="cart-list" id="cartList"></ul>
+          <div class="empty-msg" id="emptyCartMsg">Your cart is empty. Add items from Home, Restaurants, or Student Premium.</div>
+          <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);">
+            <div class="summary-row"><span>Subtotal</span><span id="subtotalEl">₹0</span></div>
+            <div class="summary-row"><span id="discountLabel">Discount</span><span id="discountEl" style="color: #065f46; font-weight: 700;">−₹0</span></div>
+            <div class="summary-row"><span>Points Discount</span><span id="pointsDiscountEl" style="color: #065f46; font-weight: 700;">−₹0</span></div>
+            <div class="summary-total"><span>Total Payable</span><span id="cartTotal">₹0</span></div>
+          </div>
+        </div>
+
+        <form class="panel" id="orderForm">
+          <h2 style="margin: 0 0 4px;">Delivery Details</h2>
+          <p class="section-sub" style="margin-bottom: 16px;">Fast drop-off across hostels, labs, and campus hangouts.</p>
+          <div class="field"><label for="name">Student Name</label><input id="name" name="name" type="text" placeholder="e.g., Aarav Sharma" required /></div>
+          <div class="row">
+            <div class="field">
+              <label for="spot">Campus Spot / Hostel</label>
+              <select id="spot" name="spot" required>
+                <option value="" disabled selected>Select location</option>
+                <option value="Boys Hostel A">Boys Hostel A</option>
+                <option value="Boys Hostel B">Boys Hostel B</option>
+                <option value="Girls Hostel">Girls Hostel</option>
+                <option value="Academic Block">Academic Block</option>
+                <option value="Library / Student Lounge">Library / Student Lounge</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="slot">Drop-off Window</label>
+              <select id="slot" name="slot" required>
+                <option value="" disabled selected>Select slot</option>
+                <option value="ASAP (15–25 min)">ASAP (15–25 min)</option>
+                <option value="Next Break">Next Break</option>
+                <option value="Lunch Slot">Lunch Slot</option>
+                <option value="Late Night Craving">Late Night Craving</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="notes">Extra Notes (Optional)</label><textarea id="notes" name="notes" rows="2" placeholder="e.g., Less spicy, extra ketchup, call at gate..."></textarea></div>
+          <div class="field"><label for="phone">Phone / Roll No.</label><input id="phone" name="phone" type="text" placeholder="e.g., +91 98765 43210 or Roll #24" required /></div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Place Campus Order</button>
+          <div class="status" id="statusBox" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Added to cart!</div>
+
+  <footer>
+    Campus Cravings — Aesthetic Student Food App with College ID Verification &amp; 1M / 3M / 6M Plans.
+  </footer>
+
+  <nav class="mobile-bottom-nav" id="mobileTabs" aria-label="App Navigation">
+    <button type="button" class="mob-btn active" data-screen="home"><span class="mob-icon">🏠</span><span>Home</span></button>
+    <button type="button" class="mob-btn" data-screen="discover"><span class="mob-icon">🍽️</span><span>Places</span></button>
+    <button type="button" class="mob-btn" data-screen="premium"><span class="mob-icon">⭐</span><span>Premium</span></button>
+    <button type="button" class="mob-btn" data-screen="rewards"><span class="mob-icon">🎁</span><span>Rewards</span></button>
+    <button type="button" class="mob-btn" data-screen="cart"><span class="mob-icon">🛒</span><span>Cart</span></button>
+  </nav>
+
+  <script>
+    const MENU_ITEMS = [
+      { id: "cold-coffee", name: "Cold Coffee", category: "Drinks", price: 60, emoji: "🧋", bg: "linear-gradient(135deg, #fde68a, #f59e0b)", desc: "Chilled frothy coffee for afternoon lectures or lab prep." },
+      { id: "peri-fries", name: "Peri-Peri Fries", category: "Snacks", price: 80, emoji: "🍟", bg: "linear-gradient(135deg, #fed7aa, #fb923c)", desc: "Crispy golden fries tossed with tangy peri-peri spice." },
+      { id: "paneer-wrap", name: "Paneer Wrap", category: "Meals", price: 95, emoji: "🌯", bg: "linear-gradient(135deg, #bbf7d0, #4ade80)", desc: "Spiced paneer roll with mint chutney and crunchy veggies." },
+      { id: "masala-maggi", name: "Cheese Masala Maggi", category: "Snacks", price: 55, emoji: "🍜", bg: "linear-gradient(135deg, #fef08a, #fb923c)", desc: "Hot hostel-style noodles topped with melted cheese." },
+      { id: "mango-shake", name: "Thick Mango Shake", category: "Drinks", price: 70, emoji: "🥭", bg: "linear-gradient(135deg, #fef3c7, #f59e0b)", desc: "Refreshing sweet mango blend served chilled." },
+      { id: "veg-burger", name: "Crispy Veg Burger", category: "Meals", price: 85, emoji: "🍔", bg: "linear-gradient(135deg, #fecaca, #fb923c)", desc: "Toasted bun, crunchy patty, lettuce, and house sauce." }
+    ];
+
+    const RESTAURANTS = [
+      { name: "Night Owl Canteen", cuisine: "Maggi, Chai & Quick Bites", rating: "4.6", eta: "15–20 min", offer: "15% off with STUDY15", sampleId: "masala-maggi", emoji: "🦉", bg: "linear-gradient(135deg, #fde68a, #fb923c)" },
+      { name: "Brew & Study Cafe", cuisine: "Cold Coffee & Shakes", rating: "4.8", eta: "12–18 min", offer: "Free delivery on ₹149+", sampleId: "cold-coffee", emoji: "☕", bg: "linear-gradient(135deg, #e7e5e4, #d6d3d1)" },
+      { name: "Hostel Grill Hub", cuisine: "Wraps, Burgers & Fries", rating: "4.5", eta: "20–25 min", offer: "Flat ₹30 off (HOSTEL30)", sampleId: "paneer-wrap", emoji: "🔥", bg: "linear-gradient(135deg, #fecaca, #fca5a5)" },
+      { name: "Crunch Corner", cuisine: "Peri-Peri Fries & Snacks", rating: "4.4", eta: "15–22 min", offer: "Combo deals inside", sampleId: "peri-fries", emoji: "🍟", bg: "linear-gradient(135deg, #fed7aa, #fdba74)" },
+      { name: "Desi Shake Shack", cuisine: "Thick Shakes & Smoothies", rating: "4.7", eta: "15–20 min", offer: "2× Loyalty pts with Pro", sampleId: "mango-shake", emoji: "🥤", bg: "linear-gradient(135deg, #fef08a, #fde047)" },
+      { name: "Quad Bites Express", cuisine: "Burgers & Study Combos", rating: "4.6", eta: "18–25 min", offer: "Flat ₹50 off (SQUAD50)", sampleId: "veg-burger", emoji: "🍔", bg: "linear-gradient(135deg, #bbf7d0, #86efac)" }
+    ];
+
+    // The 3 main plans are directly 1 Month, 3 Months, and 6 Months
+    const PREMIUM_PLANS = [
+      {
+        id: "plan-1m",
+        months: 1,
+        durationLabel: "1 Month Plan",
+        name: "Basic Student",
+        tagline: "For light snacking & coffee runs",
+        price: 199,
+        subprice: "Billed ₹199 for 1 month",
+        shortLabel: "1 Month · ₹199",
+        popular: false,
+        perks: [
+          "Free delivery on orders above ₹149",
+          "10% off on Drinks & Snacks",
+          "1.5× Loyalty Points per order",
+          "Priority Next Break slot"
+        ]
+      },
+      {
+        id: "plan-3m",
+        months: 3,
+        durationLabel: "3 Months Plan",
+        name: "Pro Campus",
+        tagline: "Best for daily hostel & exam nights",
+        price: 349,
+        subprice: "₹116 / month · Best semester value",
+        shortLabel: "3 Months · ₹349",
+        popular: true,
+        perks: [
+          "Unlimited free hostel deliveries",
+          "15% off on all menu items",
+          "No late-night surge fee",
+          "2× Loyalty Points + 1 free drink/mo"
+        ]
+      },
+      {
+        id: "plan-6m",
+        months: 6,
+        durationLabel: "6 Months Plan",
+        name: "Ultimate Squad",
+        tagline: "Share perks with up to 4 friends",
+        price: 649,
+        subprice: "₹108 / month · Maximum savings",
+        shortLabel: "6 Months · ₹649",
+        popular: false,
+        perks: [
+          "Free delivery for up to 4 students",
+          "20% off on all group & meal orders",
+          "3× Loyalty Points on every order",
+          "Early access to combo drops"
+        ]
+      }
+    ];
+
+    let planFilter = "all";
+    let verifiedStudent = null;
+    let activeCategory = "All";
+    let loyaltyPoints = 240;
+    let activePlanLabel = "Free";
+    let appliedCoupon = null;
+    let redeemedDiscount = 0;
+    let toastTimer = null;
+    const cart = {};
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+    }
+
+    function getCatalogItem(id) {
+      return MENU_ITEMS.find((m) => m.id === id) || PREMIUM_PLANS.find((p) => p.id === id) || null;
+    }
+
+    function switchScreen(screenName) {
+      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+      const target = document.getElementById(`screen-${screenName}`);
+      if (target) target.classList.add("active");
+      document.querySelectorAll("[data-screen]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.screen === screenName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-screen]").forEach((btn) => {
+      btn.addEventListener("click", () => switchScreen(btn.dataset.screen));
+    });
+
+    function renderPlans() {
+      const list = planFilter === "all"
+        ? PREMIUM_PLANS
+        : PREMIUM_PLANS.filter((p) => String(p.months) === String(planFilter));
+
+      document.getElementById("plansGrid").innerHTML = list.map((plan) => `
+        <article class="plan-card ${plan.popular ? "popular" : ""}">
+          ${plan.popular ? '<span class="popular-tag">Most Popular</span>' : ""}
+          <div>
+            <span class="duration-pill">${plan.durationLabel}</span>
+            <h3 class="plan-name">${plan.name}</h3>
+            <p class="plan-tagline">${plan.tagline}</p>
+            <p class="plan-price">₹${plan.price} <span>/ ${plan.months} ${plan.months === 1 ? "month" : "months"}</span></p>
+            <p class="plan-subprice">${plan.subprice}</p>
+            <ul class="plan-perks">${plan.perks.map((p) => `<li>${p}</li>`).join("")}</ul>
+          </div>
+          <button type="button" class="plan-btn" onclick="selectPlan('${plan.id}')">
+            Select ${plan.durationLabel} · ₹${plan.price}
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function selectPlan(planId) {
+      const feedback = document.getElementById("verifyFeedback");
+      if (!verifiedStudent) {
+        feedback.className = "verify-feedback visible err";
+        feedback.textContent = "Please verify your College ID first (Step 1 above) before activating a Student Premium plan.";
+        feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      const plan = PREMIUM_PLANS.find((p) => p.id === planId);
+      if (!plan) return;
+      cart[planId] = 1;
+      activePlanLabel = plan.shortLabel;
+      document.getElementById("homeActivePlan").textContent = activePlanLabel;
+      renderCart();
+      showToast(`${plan.durationLabel} added to cart!`);
+      switchScreen("cart");
+    }
+
+    document.getElementById("collegeVerifyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const college = document.getElementById("collegeName").value;
+      const idCode = document.getElementById("collegeIdInput").value.trim().toUpperCase();
+      const email = document.getElementById("collegeEmailInput").value.trim().toLowerCase();
+      const feedback = document.getElementById("verifyFeedback");
+      const badge = document.getElementById("verifyBadge");
+
+      const idValid = /^[A-Z0-9-]{5,18}$/.test(idCode);
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
+        (email.endsWith(".edu") || email.endsWith(".ac.in") || email.includes("college") || email.includes("campus") || email.includes("kalvium"));
+
+      if (!college || !idValid || !emailValid) {
+        feedback.className = "verify-feedback visible err";
+        feedback.textContent = "Enter a valid College ID (e.g. STU2026-104) and college email (.edu, .ac.in, or campus domain).";
+        return;
+      }
+
+      const alreadyVerified = Boolean(verifiedStudent);
+      verifiedStudent = { college, idCode, email };
+      if (!alreadyVerified) {
+        loyaltyPoints += 50;
+        renderLoyalty();
+      }
+
+      badge.textContent = `Verified · ${idCode}`;
+      badge.classList.add("verified");
+      document.getElementById("homeVerifiedBadge").textContent = idCode;
+      feedback.className = "verify-feedback visible ok";
+      feedback.textContent = alreadyVerified
+        ? `Updated verified College ID: ${idCode} (${college}).`
+        : `College ID ${idCode} verified for ${college}! +50 bonus Loyalty Points added.`;
+      showToast("College ID verified! +50 pts");
+    });
+
+    document.querySelectorAll(".duration-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".duration-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        planFilter = btn.dataset.tier;
+        renderPlans();
+      });
+    });
+
+    function renderMenu() {
+      const items = activeCategory === "All"
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter((item) => item.category === activeCategory);
+      document.getElementById("menuGrid").innerHTML = items.map((item) => `
+        <article class="card">
+          <div>
+            <div class="food-visual" style="background: ${item.bg};">
+              <span class="tag">${item.category}</span>
+              <span class="food-emoji">${item.emoji}</span>
+            </div>
+            <div class="card-top">
+              <h3 class="card-title">${item.name}</h3>
+              <span class="price">₹${item.price}</span>
+            </div>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+          <button type="button" class="add-btn" onclick="addToCart('${item.id}')">+ Add to Cart</button>
+        </article>
+      `).join("");
+    }
+
+    function renderRestaurants(query = "") {
+      const q = query.trim().toLowerCase();
+      const list = RESTAURANTS.filter((r) =>
+        r.name.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q)
+      );
+      document.getElementById("restaurantGrid").innerHTML = list.map((r) => `
+        <article class="card">
+          <div>
+            <div class="food-visual" style="background: ${r.bg}; height: 96px;">
+              <span class="rating-badge">★ ${r.rating}</span>
+              <span class="food-emoji" style="font-size: 40px;">${r.emoji}</span>
+            </div>
+            <div class="card-top"><h3 class="card-title">${r.name}</h3></div>
+            <p class="card-desc">${r.cuisine}</p>
+            <p class="card-desc" style="margin-top: 8px;"><strong>${r.eta}</strong> · ${r.offer}</p>
+          </div>
+          <button type="button" class="add-btn" onclick="addToCart('${r.sampleId}'); switchScreen('cart');">Order Signature Item</button>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      const item = getCatalogItem(id);
+      renderCart();
+      if (item) showToast(`Added ${item.name} to cart`);
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function applyCoupon(code, flat = 0, pct = 0) {
+      appliedCoupon = { code, flat, pct };
+      const box = document.getElementById("rewardStatus");
+      box.style.background = "#ecfdf5";
+      box.style.color = "#065f46";
+      box.textContent = `Coupon ${code} applied! Open your Cart to see the updated total.`;
+      box.classList.add("visible");
+      renderCart();
+      showToast(`Coupon ${code} applied!`);
+    }
+
+    function redeemPoints() {
+      const box = document.getElementById("rewardStatus");
+      if (loyaltyPoints < 100) {
+        box.textContent = "You need at least 100 loyalty points to redeem ₹25 off.";
+        box.style.background = "#fef2f2";
+        box.style.color = "#991b1b";
+        box.classList.add("visible");
+        return;
+      }
+      loyaltyPoints -= 100;
+      redeemedDiscount += 25;
+      box.style.background = "#ecfdf5";
+      box.style.color = "#065f46";
+      box.textContent = "Redeemed 100 points for ₹25 off! Applied to your Cart.";
+      box.classList.add("visible");
+      renderLoyalty();
+      renderCart();
+      showToast("Redeemed ₹25 off with points!");
+    }
+
+    function renderLoyalty() {
+      document.getElementById("loyaltyPoints").textContent = loyaltyPoints;
+      document.getElementById("homePoints").textContent = loyaltyPoints;
+      const pct = Math.min(100, Math.round((loyaltyPoints / 500) * 100));
+      document.getElementById("loyaltyProgress").style.width = `${pct}%`;
+      const rem = Math.max(0, 500 - loyaltyPoints);
+      document.getElementById("loyaltyTierHint").textContent =
+        rem === 0 ? "Bonus unlocked! Redeem your points anytime." : `${rem} more points to unlock ₹50 bonus reward.`;
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart);
+      let subtotal = 0;
+      let count = 0;
+      document.getElementById("cartList").innerHTML = entries.map(([id, qty]) => {
+        const item = getCatalogItem(id);
+        if (!item) return "";
+        subtotal += item.price * qty;
+        count += qty;
+        const label = item.durationLabel ? `${item.name} (${item.durationLabel})` : item.name;
+        return `
+          <li class="cart-item">
+            <div>
+              <strong>${label}</strong><br />
+              <span style="font-size:12px; color:#57534e;">₹${item.price} × ${qty} = ₹${item.price * qty}</span>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="updateQty('${id}', -1)">−</button>
+              <span>${qty}</span>
+              <button type="button" class="qty-btn" onclick="updateQty('${id}', 1)">+</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+
+      let couponDiscount = 0;
+      if (appliedCoupon && subtotal > 0) {
+        couponDiscount = appliedCoupon.flat > 0 ? appliedCoupon.flat : Math.round(subtotal * appliedCoupon.pct);
+        document.getElementById("discountLabel").textContent = `Discount (${appliedCoupon.code})`;
+      } else {
+        document.getElementById("discountLabel").textContent = "Discount";
+      }
+
+      const finalTotal = Math.max(0, subtotal - couponDiscount - redeemedDiscount);
+      document.getElementById("emptyCartMsg").style.display = entries.length === 0 ? "block" : "none";
+      document.getElementById("subtotalEl").textContent = `₹${subtotal}`;
+      document.getElementById("discountEl").textContent = `−₹${couponDiscount}`;
+      document.getElementById("pointsDiscountEl").textContent = `−₹${redeemedDiscount}`;
+      document.getElementById("cartTotal").textContent = `₹${finalTotal}`;
+      document.getElementById("navCartCount").textContent = count;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("restaurantSearch").addEventListener("input", (e) => {
+      renderRestaurants(e.target.value);
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entries = Object.entries(cart);
+      const statusBox = document.getElementById("statusBox");
+      if (entries.length === 0) {
+        statusBox.textContent = "Please add an item or Student Premium plan before placing your order.";
+        statusBox.style.background = "#fef2f2";
+        statusBox.style.color = "#991b1b";
+        statusBox.classList.add("visible");
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const totalStr = document.getElementById("cartTotal").textContent;
+      const numericTotal = parseInt(totalStr.replace(/[^0-9]/g, ""), 10) || 0;
+      const earned = Math.max(10, Math.round(numericTotal / 10));
+      loyaltyPoints += earned;
+
+      const idNote = verifiedStudent ? ` [Verified ID: ${verifiedStudent.idCode}]` : "";
+      statusBox.style.background = "#ecfdf5";
+      statusBox.style.color = "#065f46";
+      statusBox.textContent = `Order confirmed for ${data.name}${idNote} (${data.spot}, ${data.slot}) — Paid ${totalStr}. Earned +${earned} Loyalty Points!`;
+      statusBox.classList.add("visible");
+      showToast(`Order placed! +${earned} pts earned`);
+
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      appliedCoupon = null;
+      redeemedDiscount = 0;
+      renderLoyalty();
+      renderCart();
+      e.target.reset();
+    });
+
+    renderMenu();
+    renderRestaurants();
+    renderPlans();
+    renderLoyalty();
+    renderCart();
+  </script>
+</body>
+</html>
